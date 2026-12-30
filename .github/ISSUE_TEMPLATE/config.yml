@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Craft Flow app support · 插件本体反馈
+    url: https://github.com/ZSeven-W/craft-flow/issues/new/choose
+    about: For installation, accounts and other plugin issues. 插件安装、账号等问题请到主仓库反馈。

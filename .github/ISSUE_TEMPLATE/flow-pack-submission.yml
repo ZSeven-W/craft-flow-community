@@ -1,0 +1,29 @@
+name: Share a workflow · 工作流投稿
+description: Suggest a repeatable process or share a pack for review. 欢迎描述具体用法或提交作品。
+title: "[Pack] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can submit an idea in English or Chinese. This issue is public. Please remove private paths, account details, access keys and unpublished media.
+
+        直接用中文或英文描述想法即可。这里的内容会公开，请移除个人路径、账号、密钥和未公开素材。
+  - type: textarea
+    id: use
+    attributes:
+      label: Who would use this and why? · 谁会用它，能解决什么问题？
+      placeholder: Compare an original photo with a retouch in one clip. 让客户在一条短片里看修图前后效果。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Inputs, steps and result · 需要什么素材、怎么处理、输出什么？
+      description: Include tools or costs if known. 请注明已知依赖和费用。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public link and author credit · 公开链接与作者署名
+      description: Optional. For a finished pack, include the license and how you tested it. 如有成品，请写明许可和实测结果。

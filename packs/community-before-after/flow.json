@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "community-before-after",
+  "name": "Before & After",
+  "zhName": "原图与成片对比",
+  "version": "1.0.0",
+  "badge": "A/B",
+  "category": "film",
+  "author": "Craft Flow",
+  "authorUrl": "https://github.com/ZSeven-W",
+  "description": "选两张构图相同的横图，先看原图，再叠化到成片。默认约 4.6 秒，输出 1280 × 720 无声 MP4。需 FFmpeg，使用本机素材。",
+  "enDescription": "Compare two matched landscape shots with a dissolve. The default cut runs about 4.6 seconds. Requires FFmpeg and renders a silent 1280 × 720 MP4 locally.",
+  "runtime": "declarative",
+  "projectScope": "new",
+  "community": true,
+  "noApiKey": true,
+  "inputs": [
+    {
+      "id": "before",
+      "label": "原图（16∶9）",
+      "enLabel": "Before (16:9)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "after",
+      "label": "成片（16∶9）",
+      "enLabel": "After (16:9)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "seconds",
+      "type": "number",
+      "label": "每张停留时间（秒）",
+      "enLabel": "Seconds per photo",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "default": 2.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "render",
+      "action": "timeline.render",
+      "args": {
+        "width": 1280,
+        "height": 720,
+        "transitionSec": 0.4,
+        "clips": [
+          {
+            "id": "before",
+            "label": "Before (16:9)",
+            "path": "{{inputs.before}}",
+            "motion": "zoom-in",
+            "durationSec": "{{inputs.seconds}}"
+          },
+          {
+            "id": "after",
+            "label": "After (16:9)",
+            "path": "{{inputs.after}}",
+            "motion": "zoom-out",
+            "durationSec": "{{inputs.seconds}}"
+          }
+        ]
+      }
+    }
+  ],
+  "nextModule": "timeline"
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "registryName": "Craft Flow Community",
+  "packs": [
+    {
+      "id": "community-before-after",
+      "name": "Before & After",
+      "zhName": "原图与成片对比",
+      "version": "1.0.0",
+      "badge": "A/B",
+      "category": "film",
+      "author": "Craft Flow",
+      "authorUrl": "https://github.com/ZSeven-W",
+      "description": "选两张构图相同的横图，先看原图，再叠化到成片。默认约 4.6 秒，输出 1280 × 720 无声 MP4。需 FFmpeg，使用本机素材。",
+      "enDescription": "Compare two matched landscape shots with a dissolve. The default cut runs about 4.6 seconds. Requires FFmpeg and renders a silent 1280 × 720 MP4 locally.",
+      "runtime": "declarative",
+      "community": true,
+      "noApiKey": true,
+      "sourceUrl": "https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-before-after/flow.json",
+      "sha256": "529b9dc69030a40a6485882c9931a028eb11b0c6c981287410a1c29446330fca"
+    },
+    {
+      "id": "community-lookbook",
+      "name": "Three-shot Lookbook",
+      "zhName": "三镜头竖版画册",
+      "version": "1.0.0",
+      "badge": "9×16",
+      "category": "film",
+      "author": "Craft Flow",
+      "authorUrl": "https://github.com/ZSeven-W",
+      "description": "按全景、细节、定妆照的顺序选择三张竖图，横移后拉远。默认约 5.6 秒，输出 720 × 1280 无声 MP4。需 FFmpeg，使用本机素材。",
+      "enDescription": "Choose a wide view, a close-up and a final portrait. Two pans lead to a pullback. Requires FFmpeg and renders a silent 720 × 1280 MP4 locally, about 5.6 seconds by default.",
+      "runtime": "declarative",
+      "community": true,
+      "noApiKey": true,
+      "sourceUrl": "https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-lookbook/flow.json",
+      "sha256": "a4909643c9f2babf0b0fe33616cd9c77951c90fb68111f479e84785939acbcf9"
+    }
+  ]
+}

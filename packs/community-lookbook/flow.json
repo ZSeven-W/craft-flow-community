@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "community-lookbook",
+  "name": "Three-shot Lookbook",
+  "zhName": "三镜头竖版画册",
+  "version": "1.0.0",
+  "badge": "9×16",
+  "category": "film",
+  "author": "Craft Flow",
+  "authorUrl": "https://github.com/ZSeven-W",
+  "description": "按全景、细节、定妆照的顺序选择三张竖图，横移后拉远。默认约 5.6 秒，输出 720 × 1280 无声 MP4。需 FFmpeg，使用本机素材。",
+  "enDescription": "Choose a wide view, a close-up and a final portrait. Two pans lead to a pullback. Requires FFmpeg and renders a silent 720 × 1280 MP4 locally, about 5.6 seconds by default.",
+  "runtime": "declarative",
+  "projectScope": "new",
+  "community": true,
+  "noApiKey": true,
+  "inputs": [
+    {
+      "id": "scene",
+      "label": "环境全景（9∶16）",
+      "enLabel": "Setting (9:16)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "detail",
+      "label": "细节特写（9∶16）",
+      "enLabel": "Detail (9:16)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "hero",
+      "label": "主视觉（9∶16）",
+      "enLabel": "Hero shot (9:16)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "seconds",
+      "type": "number",
+      "label": "每张停留时间（秒）",
+      "enLabel": "Seconds per photo",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "default": 2
+    }
+  ],
+  "steps": [
+    {
+      "id": "render",
+      "action": "timeline.render",
+      "args": {
+        "width": 720,
+        "height": 1280,
+        "transitionSec": 0.2,
+        "clips": [
+          {
+            "id": "scene",
+            "label": "Setting (9:16)",
+            "path": "{{inputs.scene}}",
+            "motion": "pan-right",
+            "durationSec": "{{inputs.seconds}}"
+          },
+          {
+            "id": "detail",
+            "label": "Detail (9:16)",
+            "path": "{{inputs.detail}}",
+            "motion": "pan-left",
+            "durationSec": "{{inputs.seconds}}"
+          },
+          {
+            "id": "hero",
+            "label": "Hero shot (9:16)",
+            "path": "{{inputs.hero}}",
+            "motion": "zoom-out",
+            "durationSec": "{{inputs.seconds}}"
+          }
+        ]
+      }
+    }
+  ],
+  "nextModule": "timeline"
+}

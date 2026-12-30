@@ -1,0 +1,28 @@
+name: Report a pack problem · 反馈工作流问题
+description: A catalog entry is missing or a workflow gives an unexpected result. 无法安装、运行或结果异常。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Remove private paths, media, tokens and account details.
+        反馈会公开，请移除个人路径、素材、密钥与账号信息。
+  - type: input
+    id: pack
+    attributes:
+      label: Pack name or ID and version · 工作流名称或 ID 及版本
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Craft Flow version and OS · 插件版本与系统
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result and what happened · 操作步骤、预期与实际结果
+      description: Include only the error text needed to reproduce. 只附复现所需的报错摘要。
+    validations:
+      required: true
