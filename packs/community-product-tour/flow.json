@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "community-product-tour",
+  "name": "Product Walkthrough",
+  "zhName": "横版产品展示",
+  "version": "1.0.0",
+  "badge": "16×9",
+  "category": "ecommerce",
+  "author": "Craft Flow",
+  "authorUrl": "https://github.com/ZSeven-W",
+  "description": "用四张横图展示产品。先看轮廓与材质，再拉远展示实际用法，最后回到正面全貌。可调使用场景时长。默认约 9 秒，输出 1280 × 720 无声 MP4。需 FFmpeg。",
+  "enDescription": "Show a product in four landscape shots. Trace the outline, inspect the finish, pull back to show it in use and close on the full product. Adjust the in-use shot. Defaults to a silent 9-second 1280 × 720 MP4. Requires FFmpeg.",
+  "runtime": "declarative",
+  "projectScope": "new",
+  "community": true,
+  "noApiKey": true,
+  "inputs": [
+    {
+      "id": "silhouette",
+      "label": "侧面轮廓（16∶9，背景与产品分明）",
+      "enLabel": "Side view (16:9, clear outline against the background)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "feature",
+      "label": "材质特写（16∶9，突出纹理或结构）",
+      "enLabel": "Close-up (16:9, show texture or construction)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "use",
+      "label": "使用场景（16∶9，展示操作或尺度）",
+      "enLabel": "In use (16:9, show operation or scale)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "packshot",
+      "label": "正面全貌（16∶9，产品完整入镜）",
+      "enLabel": "Front view (16:9, keep the whole product in frame)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "useSeconds",
+      "type": "number",
+      "label": "使用场景时长（秒）",
+      "enLabel": "Seconds showing the product in use",
+      "min": 1.6,
+      "max": 6,
+      "step": 0.2,
+      "default": 2.8
+    }
+  ],
+  "steps": [
+    {
+      "id": "render",
+      "action": "timeline.render",
+      "args": {
+        "width": 1280,
+        "height": 720,
+        "transitionSec": 0.4,
+        "clips": [
+          {
+            "id": "outline",
+            "label": "轮廓 · Outline",
+            "path": "{{inputs.silhouette}}",
+            "motion": "pan-left",
+            "durationSec": 2
+          },
+          {
+            "id": "finish",
+            "label": "材质 · Finish",
+            "path": "{{inputs.feature}}",
+            "motion": "zoom-in",
+            "durationSec": 2.4
+          },
+          {
+            "id": "context",
+            "label": "使用场景 · In use",
+            "path": "{{inputs.use}}",
+            "motion": "zoom-out",
+            "durationSec": "{{inputs.useSeconds}}"
+          },
+          {
+            "id": "finalView",
+            "label": "正面全貌 · Front view",
+            "path": "{{inputs.packshot}}",
+            "motion": "pan-right",
+            "durationSec": 3
+          }
+        ]
+      }
+    }
+  ],
+  "nextModule": "timeline"
+}

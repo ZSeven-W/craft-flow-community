@@ -1,0 +1,29 @@
+name: Paste a Craft Flow workflow · 粘贴工作流投稿
+description: Paste the full submission from Craft Flow for public review. 从插件复制整份投稿，无需 Fork。
+title: "[Workflow] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **public** issue. Check the text and JSON before submitting. Remove private paths, emails, keys and personal media. Credit any source you adapted. For ideas without JSON, [use the idea form](https://github.com/ZSeven-W/craft-flow-community/issues/new?template=flow-pack-submission.yml).
+
+        这份投稿会**公开显示**。请检查说明和 JSON，删除私人路径、邮箱、密钥和个人素材，改编作品请注明来源。只有想法、没有 JSON 时请用[建议表](https://github.com/ZSeven-W/craft-flow-community/issues/new?template=flow-pack-submission.yml)。
+  - type: textarea
+    id: submission
+    attributes:
+      label: Workflow submission · 工作流投稿
+      description: Paste everything copied from the plugin, including the single JSON code block. 请完整粘贴插件复制的投稿内容，保留唯一的 JSON 代码块。
+      placeholder: Paste the full Markdown here · 在这里粘贴完整投稿
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission · 授权确认
+      description: |
+        [MIT license · MIT 许可证](https://github.com/ZSeven-W/craft-flow-community/blob/main/LICENSE)
+
+        Submit the issue yourself when ready. A maintainer will review it before listing. 请核对后自行提交，由维护者审核是否收录。
+      options:
+        - label: I created this workflow or have permission to share it, and I agree to publish it under MIT. 这是我的原创或我已获授权，我同意按 MIT 许可公开分享。
+          required: true

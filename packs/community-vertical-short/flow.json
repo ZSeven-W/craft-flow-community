@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "community-vertical-short",
+  "name": "Quick Reveal",
+  "zhName": "竖屏短视频",
+  "version": "1.0.0",
+  "badge": "9×16",
+  "category": "social",
+  "author": "Craft Flow",
+  "authorUrl": "https://github.com/ZSeven-W",
+  "description": "用四张竖图剪一条制作过程短片。开头闪现最精彩的一刻，接两张准备和操作照，最后拉远揭晓成品。可调结尾时长。默认约 5.5 秒，输出 720 × 1280 无声 MP4。需 FFmpeg。",
+  "enDescription": "Tell a making-of story in four vertical photos. Open on a striking moment, move quickly through setup and action, then pull back for the reveal. Adjust the final shot. Defaults to a silent 5.5-second 720 × 1280 MP4. Requires FFmpeg.",
+  "runtime": "declarative",
+  "projectScope": "new",
+  "community": true,
+  "noApiKey": true,
+  "inputs": [
+    {
+      "id": "hook",
+      "label": "精彩瞬间（9∶16，先给成品一角）",
+      "enLabel": "Opening glimpse (9:16, tease part of the result)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "setup",
+      "label": "准备画面（9∶16，材料或场地）",
+      "enLabel": "Setup (9:16, materials or workspace)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "action",
+      "label": "动作细节（9∶16，手部或工具居中）",
+      "enLabel": "Action (9:16, center the hands or tools)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "result",
+      "label": "成果揭晓（9∶16，完整成品）",
+      "enLabel": "Reveal (9:16, show the finished work)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "resultSeconds",
+      "type": "number",
+      "label": "成果展示时长（秒）",
+      "enLabel": "Seconds on the finished work",
+      "min": 1.2,
+      "max": 5,
+      "step": 0.2,
+      "default": 2.2
+    }
+  ],
+  "steps": [
+    {
+      "id": "render",
+      "action": "timeline.render",
+      "args": {
+        "width": 720,
+        "height": 1280,
+        "transitionSec": 0.1,
+        "clips": [
+          {
+            "id": "glimpse",
+            "label": "开场 · Glimpse",
+            "path": "{{inputs.hook}}",
+            "motion": "zoom-in",
+            "durationSec": 1
+          },
+          {
+            "id": "prep",
+            "label": "准备 · Setup",
+            "path": "{{inputs.setup}}",
+            "motion": "pan-right",
+            "durationSec": 1.2
+          },
+          {
+            "id": "action",
+            "label": "动作 · Action",
+            "path": "{{inputs.action}}",
+            "motion": "pan-left",
+            "durationSec": 1.4
+          },
+          {
+            "id": "reveal",
+            "label": "揭晓 · Reveal",
+            "path": "{{inputs.result}}",
+            "motion": "zoom-out",
+            "durationSec": "{{inputs.resultSeconds}}"
+          }
+        ]
+      }
+    }
+  ],
+  "nextModule": "timeline"
+}

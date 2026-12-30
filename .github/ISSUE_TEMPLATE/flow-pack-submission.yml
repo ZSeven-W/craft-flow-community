@@ -1,29 +1,20 @@
-name: Share a workflow · 工作流投稿
-description: Suggest a repeatable process or share a pack for review. 欢迎描述具体用法或提交作品。
-title: "[Pack] "
+name: Suggest a workflow · 工作流建议
+description: Describe a use case or paste an idea from Craft Flow. 描述使用场景或直接粘贴插件里的建议。
+title: "[Idea] "
 body:
   - type: markdown
     attributes:
       value: |
-        You can submit an idea in English or Chinese. This issue is public. Please remove private paths, account details, access keys and unpublished media.
+        This is a public discussion. Remove private paths, account details, access keys and unpublished media. For a complete template with JSON, use the [workflow form](https://github.com/ZSeven-W/craft-flow-community/issues/new?template=workflow.yml).
 
-        直接用中文或英文描述想法即可。这里的内容会公开，请移除个人路径、账号、密钥和未公开素材。
+        这里的内容会公开，请移除个人路径、账号、密钥和未公开素材。含 JSON 的完整工作流请使用[工作流投稿表](https://github.com/ZSeven-W/craft-flow-community/issues/new?template=workflow.yml)。
   - type: textarea
     id: use
     attributes:
-      label: Who would use this and why? · 谁会用它，能解决什么问题？
+      label: Your workflow idea · 工作流建议
+      description: |
+        Paste the full idea from Craft Flow, or describe who would use it, materials, steps, expected result and known costs. Include any public source and credit.
+        粘贴插件复制的整段建议，或写明使用者、输入素材、步骤、希望得到的结果与已知费用。改编时请注明公开来源和署名。
       placeholder: Compare an original photo with a retouch in one clip. 让客户在一条短片里看修图前后效果。
     validations:
       required: true
-  - type: textarea
-    id: steps
-    attributes:
-      label: Inputs, steps and result · 需要什么素材、怎么处理、输出什么？
-      description: Include tools or costs if known. 请注明已知依赖和费用。
-    validations:
-      required: true
-  - type: textarea
-    id: source
-    attributes:
-      label: Public link and author credit · 公开链接与作者署名
-      description: Optional. For a finished pack, include the license and how you tested it. 如有成品，请写明许可和实测结果。

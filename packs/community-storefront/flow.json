@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "community-storefront",
+  "name": "Storefront in Motion",
+  "zhName": "电商主图动效",
+  "version": "1.0.0",
+  "badge": "1×1",
+  "category": "ecommerce",
+  "author": "Craft Flow",
+  "authorUrl": "https://github.com/ZSeven-W",
+  "description": "用两张方图做一条商品主图短片。先推近商品，再横移看卖点，最后拉回主图。可调特写时长。默认约 5 秒，输出 1080 × 1080 无声 MP4。需 FFmpeg。",
+  "enDescription": "Turn two square photos into a listing video. Push in on the product, pan across one feature and pull back to the original view. Adjust the detail shot. Defaults to a silent 5-second 1080 × 1080 MP4. Requires FFmpeg.",
+  "runtime": "declarative",
+  "projectScope": "new",
+  "community": true,
+  "noApiKey": true,
+  "inputs": [
+    {
+      "id": "hero",
+      "label": "商品全貌（1∶1，主体居中，四周留白）",
+      "enLabel": "Product view (1:1, centered with room at the edges)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "detail",
+      "label": "卖点特写（1∶1，突出一处细节）",
+      "enLabel": "Feature close-up (1:1, one detail in focus)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "detailSeconds",
+      "type": "number",
+      "label": "卖点特写时长（秒）",
+      "enLabel": "Seconds on the feature",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1.8
+    }
+  ],
+  "steps": [
+    {
+      "id": "render",
+      "action": "timeline.render",
+      "args": {
+        "width": 1080,
+        "height": 1080,
+        "transitionSec": 0.2,
+        "clips": [
+          {
+            "id": "opening",
+            "label": "商品主图 · Product",
+            "path": "{{inputs.hero}}",
+            "motion": "zoom-in",
+            "durationSec": 1.6
+          },
+          {
+            "id": "feature",
+            "label": "卖点特写 · Feature",
+            "path": "{{inputs.detail}}",
+            "motion": "pan-right",
+            "durationSec": "{{inputs.detailSeconds}}"
+          },
+          {
+            "id": "returnView",
+            "label": "回到主图 · Full view",
+            "path": "{{inputs.hero}}",
+            "motion": "zoom-out",
+            "durationSec": 2
+          }
+        ]
+      }
+    }
+  ],
+  "nextModule": "timeline"
+}

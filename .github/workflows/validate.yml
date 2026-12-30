@@ -39,4 +39,4 @@ jobs:
         working-directory: submission
         run: |
           node scripts/registry.mjs
-          node --test tests/registry.test.mjs
+          node --test tests/*.test.mjs

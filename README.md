@@ -1,41 +1,62 @@
 # Craft Flow Community · 工作流广场
 
-Turn your own photos into a short edit with [Craft Flow](https://github.com/ZSeven-W/craft-flow). Both starter packs render locally with FFmpeg. They use no API key or Google Flow credits.
+Turn two to four photos into a short video with [Craft Flow](https://github.com/ZSeven-W/craft-flow). The six starter workflows render on your computer using FFmpeg, without API keys or Google Flow credits.
 
-用自己的照片做一条短片。两款入门工作流都在本机使用 FFmpeg 渲染，无需 API Key，不消耗 Google Flow 积分。
+用 2 至 4 张照片剪一条短片。下面六款工作流都用本机 FFmpeg 渲染，无需 API Key，不消耗 Google Flow 积分。
 
-[Share an idea · 提交想法](https://github.com/ZSeven-W/craft-flow-community/issues/new?template=flow-pack-submission.yml) · [Contribute a pack · 投稿指南](CONTRIBUTING.md) · [Registry · 在线目录](registry.json)
+[Submit a workflow · 投稿工作流][submit] · [Suggest an idea · 提交想法][idea] · [Contribution guide · 投稿指南](CONTRIBUTING.md) · [Registry · 在线目录](registry.json)
 
 ## Pick a cut · 选一款试试
 
 | Pack and source · 工作流源码 | Photos in order · 素材顺序 | Default output · 默认输出 |
 | --- | --- | --- |
-| [Before & After · 原图与成片对比](packs/community-before-after/flow.json) | Two matching landscape views, before and after retouching · 构图接近的两张横图，原图在前 | 1280 × 720 · 4.6 s · [Source URL · 导入链接][before] |
-| [Three-shot Lookbook · 三镜头竖版画册](packs/community-lookbook/flow.json) | Three portraits, setting → detail → hero · 三张竖图，全景 → 细节 → 主视觉 | 720 × 1280 · 5.6 s · [Source URL · 导入链接][lookbook] |
+| [Storefront in Motion · 电商主图动效](packs/community-storefront/flow.json) | 2 × 1∶1 · Product → detail → back to the first photo · 商品全貌 → 卖点特写 → 自动回到主图 | 1080 × 1080 · 5 s · [Source URL · 导入链接][storefront] |
+| [Portrait Study · 人物写真](packs/community-portrait/flow.json) | 3 × 4∶5 · Setting → profile → direct gaze · 环境人像 → 半身侧脸 → 正面特写 | 864 × 1080 · 8 s · [Source URL · 导入链接][portrait] |
+| [Product Walkthrough · 横版产品展示](packs/community-product-tour/flow.json) | 4 × 16∶9 · Outline → finish → in use → front view · 侧面轮廓 → 材质 → 使用场景 → 正面全貌 | 1280 × 720 · 9 s · [Source URL · 导入链接][product-tour] |
+| [Quick Reveal · 竖屏短视频](packs/community-vertical-short/flow.json) | 4 × 9∶16 · Glimpse → setup → action → reveal · 成品一角 → 准备 → 操作 → 成果揭晓 | 720 × 1280 · 5.5 s · [Source URL · 导入链接][vertical-short] |
+| [Before & After · 原图与成片对比](packs/community-before-after/flow.json) | 2 × 16∶9 · Matching views before and after retouching · 构图接近的两张横图，原图在前 | 1280 × 720 · 4.6 s · [Source URL · 导入链接][before-after] |
+| [Three-shot Lookbook · 三镜头竖版画册](packs/community-lookbook/flow.json) | 3 × 9∶16 · Setting → detail → hero · 全景 → 细节 → 主视觉 | 720 × 1280 · 5.6 s · [Source URL · 导入链接][lookbook] |
 
-[before]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-before-after/flow.json
+[storefront]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-storefront/flow.json
+[portrait]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-portrait/flow.json
+[product-tour]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-product-tour/flow.json
+[vertical-short]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-vertical-short/flow.json
+[before-after]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-before-after/flow.json
 [lookbook]: https://raw.githubusercontent.com/ZSeven-W/craft-flow-community/main/packs/community-lookbook/flow.json
 
 ### Run a pack
 
-1. Open **Workflow Plaza** in a Craft Flow build with community sync. Refresh the catalog, review the pack and choose **Install**. If your build has URL import only, right-click the matching **Source URL** above, copy its address and paste it into **Import**.
-2. In **My Flows**, choose your photos in the order shown above. Keep the defaults for the first run. Use 16∶9 landscapes or 9∶16 portraits and leave space at the edges for camera movement.
-3. Run the pack to create a new project with a silent H.264 MP4. Change **Seconds per photo** to adjust the pacing. A short dissolve overlaps each pair of adjacent shots.
+1. In Craft Flow 0.6.0 or newer, open **Workflows → Plaza → Refresh community**. Review the source and choose **Install**. For older builds with URL import, copy the address of the corresponding **Source URL** above and paste it into **Import**.
+2. In **My Flows**, select the photos in the order listed above. Match the aspect ratio and leave space around your subject for camera movement. For a first run, keep the default timing.
+3. Click **Run** to create a new project and a silent H.264 MP4. Adjust the duration control to change the pacing. Adjacent shots overlap briefly during each dissolve.
 
-You need FFmpeg with libx264 and ffprobe. The catalog and downloads use GitHub. The two workflows process photos locally. Creating source assets separately with a generation service may incur charges.
+Use FFmpeg with libx264 and ffprobe. Syncing and downloading packs requires access to GitHub. The photos stay on your computer. Generating source images separately may incur charges.
 
 ### 如何使用
 
-1. 在支持社区同步的 Craft Flow 中打开**工作流广场**，刷新目录，查看详情并安装。如果当前版本只有链接导入，右键上表对应的「导入链接」，复制链接地址后粘贴到「导入」。
-2. 在「我的工作流」中按表格顺序选图，首次运行可保留默认值。横图建议 16∶9，竖图建议 9∶16。画面边缘留出一点空间，方便镜头移动。
-3. 点击运行，工作流会新建工程并输出无声 H.264 MP4。修改「每张停留时间」可以调节节奏，转场时相邻两张图会短暂重叠。
+1. 在 Craft Flow 0.6.0 或更新版本中，打开「工作流 → 广场 → 刷新社区」，查看源码后点「安装」。旧版如支持链接导入，右键复制表格中「导入链接」的地址，粘贴到「导入」。
+2. 在「我的」中按表格顺序选图，首次运行可保留默认时长。尽量使用表中比例的照片，在主体四周留出镜头移动的空间。
+3. 点击「运行」，工作流会新建工程并输出无声 H.264 MP4。修改时长可以调节节奏，转场时相邻两张图会短暂重叠。
 
-本机需有支持 libx264 的 FFmpeg 和 ffprobe。同步和下载工作流需要访问 GitHub，两款工作流都在本机处理照片。另行使用生成服务制作原始素材可能产生费用。
+本机需有支持 libx264 的 FFmpeg 和 ffprobe。同步和下载工作流需要访问 GitHub，照片在本机处理。另行使用生成服务制作原始素材可能产生费用。
 
 ## Share your process · 分享你的做法
 
-Describe a task you repeat, the inputs and the desired result in a [public issue](https://github.com/ZSeven-W/craft-flow-community/issues/new/choose). You can use English or Chinese. No coding is required. If you have a working template, follow the [contribution guide](CONTRIBUTING.md). A maintainer reviews submissions before they appear in the catalog.
+> **Compatibility · 版本说明**  The starter packs work in 0.6.0. The copy-and-paste submission flow requires a build with the draft editor. On 0.6.0, use the idea form or submit a pull request.
+>
+> 六款模板都支持 0.6.0。下方整段复制投稿需要含投稿编辑器的版本。使用 0.6.0 时，可先提交想法或通过 PR 分享工作流。
 
-不用写代码，也能[提交想法](https://github.com/ZSeven-W/craft-flow-community/issues/new/choose)。告诉我们你经常做什么、手上有什么素材、想得到什么结果。有现成模板可以按[投稿指南](CONTRIBUTING.md)提交，由维护者审核后收录。这里的内容会公开，提交前请去掉私人素材和账号信息。
+**Have a working template?** Paste the full Markdown generated by Craft Flow, including its JSON block, into the [submission form][submit]. Review the public text and author credit, confirm the license and sharing permissions, then submit it yourself. No fork required. Maintainers review submissions before listing them.
+
+**已有工作流？** 将插件生成的整段投稿内容连同 JSON 代码块粘贴到[工作流投稿表][submit]。核对公开内容和署名，确认 MIT 许可与分享授权后亲自提交。无需 Fork 仓库，维护者审核后再收录。
+
+**Have an idea?** [Describe your use case][idea] in English or Chinese. Include the materials, steps and desired result. For pull requests, follow the [contribution guide](CONTRIBUTING.md).
+
+**只有想法？** [告诉我们](https://github.com/ZSeven-W/craft-flow-community/issues/new?template=flow-pack-submission.yml)你手上有什么素材、想怎么处理、希望得到什么结果。想直接提 PR 请看[投稿指南](CONTRIBUTING.md)。
+
+GitHub issues are public. Remove personal paths, account details, credentials and private media before posting. GitHub 反馈会公开，提交前请去掉个人路径、账号信息、密钥和私人素材。
+
+[submit]: https://github.com/ZSeven-W/craft-flow-community/issues/new?template=workflow.yml
+[idea]: https://github.com/ZSeven-W/craft-flow-community/issues/new?template=flow-pack-submission.yml
 
 [MIT License](LICENSE)

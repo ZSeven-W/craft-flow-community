@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "community-portrait",
+  "name": "Portrait Study",
+  "zhName": "人物写真",
+  "version": "1.0.0",
+  "badge": "4×5",
+  "category": "social",
+  "author": "Craft Flow",
+  "authorUrl": "https://github.com/ZSeven-W",
+  "description": "三张 4∶5 竖图，从环境中的人物叠化到侧脸，最后缓慢推近眼神。建议三张照片的光线方向一致，可调最后一镜的时长。默认约 8 秒，输出 864 × 1080 无声 MP4。需 FFmpeg。",
+  "enDescription": "Use three 4:5 portraits lit from the same side. Move from the setting to a profile, then linger on a direct gaze. Adjust the final push-in. Defaults to a silent 8-second 864 × 1080 MP4. Requires FFmpeg.",
+  "runtime": "declarative",
+  "projectScope": "new",
+  "community": true,
+  "noApiKey": true,
+  "inputs": [
+    {
+      "id": "setting",
+      "label": "环境人像（4∶5，人物与周围环境同框）",
+      "enLabel": "Environmental portrait (4:5, include the setting)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "profile",
+      "label": "半身侧脸（4∶5，视线前方留白）",
+      "enLabel": "Half-length profile (4:5, leave room for the gaze)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "gaze",
+      "label": "正面特写（4∶5，双眼靠近画面中部）",
+      "enLabel": "Direct gaze (4:5, eyes near the center)",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "gazeSeconds",
+      "type": "number",
+      "label": "正面特写时长（秒）",
+      "enLabel": "Seconds on the final portrait",
+      "min": 2,
+      "max": 6,
+      "step": 0.5,
+      "default": 3.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "render",
+      "action": "timeline.render",
+      "args": {
+        "width": 864,
+        "height": 1080,
+        "transitionSec": 0.5,
+        "clips": [
+          {
+            "id": "environment",
+            "label": "人与环境 · Setting",
+            "path": "{{inputs.setting}}",
+            "motion": "zoom-out",
+            "durationSec": 2.5
+          },
+          {
+            "id": "profile",
+            "label": "侧脸 · Profile",
+            "path": "{{inputs.profile}}",
+            "motion": "pan-left",
+            "durationSec": 3
+          },
+          {
+            "id": "eyeContact",
+            "label": "眼神 · Eye contact",
+            "path": "{{inputs.gaze}}",
+            "motion": "zoom-in",
+            "durationSec": "{{inputs.gazeSeconds}}"
+          }
+        ]
+      }
+    }
+  ],
+  "nextModule": "timeline"
+}
